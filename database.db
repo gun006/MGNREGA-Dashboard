@@ -1,0 +1,22 @@
+-- sqlite3 database
+CREATE TABLE districts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    code TEXT UNIQUE
+);
+
+CREATE TABLE monthly_stats (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    district_id INTEGER,
+    year INTEGER,
+    month INTEGER,
+    beneficiaries INTEGER,
+    wages_paid INTEGER,
+    avg_days REAL,
+    FOREIGN KEY(district_id) REFERENCES districts(id)
+);
+
+-- Example districts
+INSERT INTO districts (name, code) VALUES ('Pune', 'PUN');
+INSERT INTO districts (name, code) VALUES ('Mumbai', 'MUM');
+INSERT INTO districts (name, code) VALUES ('Nagpur', 'NAG');
